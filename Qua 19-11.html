@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💌 Món Quà Đặc Biệt Ngày 19/11</title>
+    <style>
+        /* --- CSS Cơ Bản --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            background-color: #fcebeb; /* Nền nhẹ nhàng */
+            color: #4a4a4a;
+            padding: 20px;
+            overflow-x: hidden; /* Tránh thanh cuộn ngang do hiệu ứng rơi */
+            margin: 0;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            margin: 50px auto;
+            position: relative;
+        }
+        .gift-box-container {
+            transition: all 0.5s ease-in-out;
+            cursor: pointer;
+            padding: 20px;
+        }
+        .gift-icon {
+            font-size: 80px;
+            display: block;
+            margin-bottom: 10px;
+            transition: transform 0.3s;
+        }
+        .gift-icon:hover {
+            transform: scale(1.1);
+        }
+        .message-box {
+            border: 3px solid #e74c3c;
+            padding: 25px;
+            margin-top: 30px;
+            background-color: #fffafa;
+            border-radius: 10px;
+        }
+        .hidden-content {
+            display: none;
+        }
+        #typed-text {
+            min-height: 3em;
+            font-size: 1.1em;
+            font-weight: 500;
+            color: #c0392b; /* Màu chữ nổi bật */
+            border-right: .15em solid orange; /* Hiệu ứng con trỏ gõ */
+            white-space: nowrap;
+            overflow: hidden;
+            margin: 10px 0;
+            display: inline-block;
+        }
+
+        /* --- CSS cho Hiệu ứng Quà Rơi --- */
+        .gift {
+            position: fixed; /* Hoặc absolute, nhưng fixed sẽ bao phủ toàn màn hình */
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+            opacity: 0;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 1000;
+            /* Dùng background-image nếu muốn hình ảnh quà thật, ở đây dùng màu */
+            background-color: #f1c40f; 
+        }
+
+        /* Keyframe cho hiệu ứng rơi */
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotateZ(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotateZ(720deg);
+                opacity: 0.1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="gift-box" class="gift-box-container">
+            <span class="gift-icon">🎁</span>
+            <p style="font-size: 1.2em; color: #e74c3c;">**Bấm vào Hộp Quà để mở lời chúc yêu thương!**</p>
+        </div>
+
+        <div id="message" class="hidden-content message-box">
+            <p style="font-size: 1.5em; font-weight: bold; color: #2980b9;">Gửi Ông 🎁yêu quý, 🎉</p>
+            
+            <div id="typed-text-container">
+                <p id="typed-text"></p>
+            </div>
+
+            <p style="margin-top: 20px;">Kính chúc Ông một ngày **19/11** thật ý nghĩa, đong đầy niềm vui và tự hào! ❤️</p>
+            <p>Sự kiên trì và đóng góp của Ông là niềm tự hào lớn! 🏆</p>
+            <p>Trân trọng và yêu thương! ✨</p>
+        </div>
+    </div>
+
+    <script>
+        const giftBox = document.getElementById('gift-box');
+        const messageDiv = document.getElementById('message');
+        const typedTextElement = document.getElementById('typed-text');
+        
+        // Nội dung dài 50 ký tự (đã điều chỉnh để đảm bảo độ dài ý nghĩa)
+        const textToType = "Chúc Ông một ngày 19/11 ý nghĩa nhất lịch sử Việt Nam!"; // 50 ký tự
+        
+        // --- LOGIC 1: Mở quà và Bắt đầu hiệu ứng ---
+        giftBox.addEventListener('click', () => {
+            // Ẩn hộp quà và hiện nội dung
+            giftBox.style.display = 'none';
+            messageDiv.style.display = 'block';
+            
+            // Bắt đầu hiệu ứng gõ chữ và quà rơi
+            typeWriter();
+            startFallingGifts(); 
+        });
+
+        // --- LOGIC 2: Tự động hiện chữ (Typewriter) ---
+        let i = 0;
+        function typeWriter() {
+            if (i < textToType.length) {
+                typedTextElement.innerHTML += textToType.charAt(i);
+                i++;
+                // Tốc độ hiện chữ (70ms)
+                setTimeout(typeWriter, 70); 
+            } else {
+                // Tắt con trỏ nhấp nháy sau khi gõ xong
+                typedTextElement.style.borderRight = 'none';
+            }
+        }
+
+        // --- LOGIC 3: Quà rơi tự động ---
+        let giftInterval;
+        const colors = ['#e74c3c', '#3498db', '#2ecc71', '#9b59b6', '#f39c12', '#f1c40f'];
+
+        function createFallingGift() {
+            const gift = document.createElement('div');
+            gift.classList.add('gift');
+
+            // Random màu, vị trí, thời gian rơi
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            gift.style.backgroundColor = randomColor;
+
+            const startX = Math.random() * window.innerWidth;
+            gift.style.left = `${startX}px`;
+
+            const duration = Math.random() * 3 + 4; // 4s - 7s
+            gift.style.animationDuration = `${duration}s`;
+
+            const delay = Math.random() * 2; // Độ trễ tối đa 2s
+            gift.style.animationDelay = `${delay}s`;
+
+            document.body.appendChild(gift);
+
+            // Xóa phần tử sau khi rơi xong
+            setTimeout(() => {
+                gift.remove();
+            }, (duration + delay) * 1000);
+        }
+
+        function startFallingGifts() {
+            // Tạo quà liên tục mỗi 150ms
+            giftInterval = setInterval(createFallingGift, 150); 
+
+            // Tự động dừng hiệu ứng quà rơi sau 15 giây (tùy chọn)
+            setTimeout(() => {
+                clearInterval(giftInterval);
+            }, 15000);
+        }
+
+    </script>
+</body>
+</html>
